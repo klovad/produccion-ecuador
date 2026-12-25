@@ -1,4 +1,4 @@
-# Perfil: cuentas nacionales, IMAEc y petróleo (BCE)
+# Perfil: cuentas nacionales e IMAEc (BCE)
 
 Muestra descargada el 2026-12-25 de `contenido.bce.fin.ec`. Son Excel de descarga directa: no
 hace falta navegador. Cada archivo trae la serie completa, así que basta el más reciente.
@@ -24,7 +24,6 @@ hace falta navegador. Cada archivo trae la serie completa, así que basta el má
 - La suma de los 4 trimestres da el PIB anual en todos los años de 2000 a 2024.
 - El promedio trimestral del IMAEc es el índice del PIB real, sin diferencia desde 2018.
 - Cantones = provincia en los 18 años; las 14 ramas = total del cantón en 2024.
-- Petróleo: nacional = públicas + privadas + Amazonía Viva, con hasta 2,8 mil barriles de diferencia.
 
 ## Cuidados
 
@@ -38,7 +37,7 @@ hace falta navegador. Cada archivo trae la serie completa, así que basta el má
 - Las cuentas por cantón tienen su propio perfil: [`bce_cuentas_regionales.md`](bce_cuentas_regionales.md).
 - `bam_pib`, hoja de ingreso: junto a las notas al pie quedaron cifras sueltas de una versión
   anterior (2021 y 2022). No se leen.
-- En petróleo, el 0 puede ser "la empresa o el producto no existía".
+- El petróleo tiene su propio perfil: [`bce_petroleo.md`](bce_petroleo.md).
 
 ## No disponible
 

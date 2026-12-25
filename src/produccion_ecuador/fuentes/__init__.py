@@ -9,6 +9,7 @@ from nucleo_ecuador.fuente import Archivo, Fuente
 from produccion_ecuador.fuentes.cuentas_anuales import CuentasAnuales
 from produccion_ecuador.fuentes.cuentas_trimestrales import CuentasTrimestrales
 from produccion_ecuador.fuentes.imaec import Imaec
+from produccion_ecuador.fuentes.petroleo import Petroleo
 from produccion_ecuador.fuentes.vab_cantonal import VabCantonal
 
 FUENTES: dict[str, type[Fuente]] = {
@@ -16,6 +17,7 @@ FUENTES: dict[str, type[Fuente]] = {
     CuentasAnuales.nombre: CuentasAnuales,
     Imaec.nombre: Imaec,
     VabCantonal.nombre: VabCantonal,
+    Petroleo.nombre: Petroleo,
 }
 
 __all__ = ["Archivo", "Fuente", "FUENTES"]

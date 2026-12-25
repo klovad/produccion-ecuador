@@ -25,10 +25,16 @@ fallan. `ERROR` revierte la carga de la fuente; `WARN` solo deja registro.
 | `TER_C1` | El total del cantón es igual en el boletín y en el archivo por ramas | WARN |
 | `TER_C2` | Los cantones suman el VAB nacional | WARN |
 | `TER_M1` | No disminuye el número de cantones de un año a otro | WARN |
+| `PET_D1` | Las series cargadas son exactamente las del catálogo | ERROR |
+| `PET_F1` | Toda fila interna llega a su tabla de consumo | ERROR |
+| `PET_I1` | Las partes suman su total (±0,01 miles de barriles) | ERROR |
+| `PET_C1` | El precio total de exportación es el promedio ponderado de los exportadores | WARN |
+| `PET_V1` | No hay negativos, salvo los dos casos conocidos | WARN |
+| `PET_M1` | No faltan meses en los volúmenes | WARN |
 | `IMA_C1` | El promedio trimestral del IMAEc es el índice del PIB real | WARN |
 
 `CN_C2`, `CN_C3`, `IMA_C1`, `TER_C1` y `TER_C2` comparan archivos que el BCE publica en fechas distintas. Entre
 una publicación y la otra pueden diferir sin que haya un error, por eso no bloquean.
 
 Hoy no falla ninguna. Además, el 2026-12-25 se comparó la base con los Excel: las cifras por
-industria y por cantón son iguales, y las tasas de las vistas coinciden con las que publica el BCE.
+industria, por cantón y de petróleo son iguales, y las tasas de las vistas coinciden con las que publica el BCE.

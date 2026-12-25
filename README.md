@@ -1,7 +1,8 @@
 # Producción del Ecuador: datos abiertos
 
 Reúne en Postgres los datos públicos de lo que produce el país, según el Banco Central del
-Ecuador (BCE): el PIB, cuánto aporta cada industria y cómo se mueve la actividad mes a mes.
+Ecuador (BCE): el PIB, cuánto aporta cada industria, cómo se mueve la actividad mes a mes y
+cuánto petróleo se produce y exporta.
 
 Es parte del proyecto [Datos económicos del Ecuador](https://github.com/klovad/economia-ecuador-docs),
 que explica cómo se conecta con los demás temas.
@@ -16,9 +17,10 @@ que explica cómo se conecta con los demás temas.
 | Actividad mensual (IMAEc) | Índice total, 6 ramas, petrolero y no petrolero | 2018 |
 | Valor agregado por cantón | Total de cada cantón | 2007 |
 | Valor agregado por cantón y rama | 14 ramas de actividad | 2018 |
+| Petróleo mensual | Producción, refinación, transporte, exportación y consumo, en barriles | 2007 |
+| Precios del petróleo | Crudos Oriente y Napo, derivados, WTI y Brent | 2007 |
 
-Faltan el petróleo y las relaciones entre industrias: están en la
-[hoja de ruta](docs/roadmap.md).
+Faltan las relaciones entre industrias: están en la [hoja de ruta](docs/roadmap.md).
 
 ## Cómo funciona
 
@@ -62,6 +64,15 @@ SELECT fecha, nominal_musd, var_interanual_pct, var_trimestral_pct
 FROM produccion.vw_pib_trimestre WHERE codigo = 'PIB' ORDER BY fecha DESC LIMIT 8;
 ```
 
+**Petróleo:** producción por día (miles de barriles) y precio de exportación.
+
+```sql
+SELECT fecha, max(promedio_diario) FILTER (WHERE codigo = 'PROD_TOTAL') AS produccion_diaria,
+       max(valor) FILTER (WHERE codigo = 'PRECIO_EXPO_TOTAL') AS precio_usd,
+       max(valor) FILTER (WHERE codigo = 'PRECIO_WTI') AS wti_usd
+FROM produccion.vw_petroleo_mes GROUP BY fecha ORDER BY fecha DESC LIMIT 12;
+```
+
 ## Antes de sumar o comparar
 
 - **Nominal o real.** El nominal está en dólares de cada año. El real quita el efecto de los
@@ -75,6 +86,10 @@ FROM produccion.vw_pib_trimestre WHERE codigo = 'PIB' ORDER BY fecha DESC LIMIT 
 - **Cantones: no compares 2017 con 2018.** Ahí cambia la forma de cálculo del BCE y muchos
   cantones saltan. La columna `tramo` de `vw_vab_canton_anio` separa los dos periodos.
 - **Cantones: solo hay valores nominales.** El BCE no publica la serie real.
+- **Petróleo: elige la serie antes de sumar.** La tabla tiene totales, partes y precios. En
+  `vw_petroleo_mes`, `codigo_padre` indica a qué total pertenece cada parte.
+- **Petróleo: compara promedios diarios.** Los meses no tienen los mismos días; la vista ya
+  trae `promedio_diario`.
 - **Las cifras cambian.** El BCE revisa toda la serie en cada boletín; aquí queda el último
   valor publicado.
 

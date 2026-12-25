@@ -32,6 +32,7 @@ Lo común a todos los repositorios viene de [`nucleo-ecuador`](https://github.co
 | `cuentas_anuales` | `retropolacion_1965_…`, `bam_pib_2018_…` | `fact_vab_industria_anio`, `fact_pib_anio` |
 | `imaec` | `IMAEc_…` | `fact_imaec_mes` |
 | `vab_cantonal` | `Boletin_retropolacion_regionales_…`, `corrientes_<año>…` | `fact_vab_canton_anio`, `fact_vab_canton_rama_anio` |
+| `petroleo` | `SerieCifrasPetroleras.xlsx` | `fact_petroleo_mes` |
 
 ## Modelo (esquema `produccion`)
 
@@ -39,6 +40,7 @@ Lo común a todos los repositorios viene de [`nucleo-ecuador`](https://github.co
 dim_industria ───< fact_vab_industria_trimestre / fact_vab_industria_anio
 dim_concepto ────< fact_pib_trimestre / fact_pib_anio
 dim_serie_imaec ─< fact_imaec_mes
+dim_serie_petroleo ─< fact_petroleo_mes
 ref.dim_canton ──< fact_vab_canton_anio / fact_vab_canton_rama_anio >── dim_industria
 dim_industria ───< puente_industria_ciiu >── ref.dim_actividad   (14 ramas ↔ secciones CIIU)
 ref.dim_fecha en todos los hechos (fecha_id = último día del periodo)
@@ -53,6 +55,7 @@ ref.dim_fecha en todos los hechos (fecha_id = último día del periodo)
 | `fact_imaec_mes` | mes × serie × ajuste | 3.180 |
 | `fact_vab_canton_anio` | año × cantón | 3.975 |
 | `fact_vab_canton_rama_anio` | año × cantón × rama | 21.658 |
+| `fact_petroleo_mes` | mes × serie | 21.551 |
 
 - `medida`: `NOMINAL` o `REAL_2018` (encadenada).
 - `ajuste`: `BRUTO` o `AJUSTADO` (sin estacionalidad). El IMAEc agrega `CICLO`.
@@ -60,7 +63,8 @@ ref.dim_fecha en todos los hechos (fecha_id = último día del periodo)
 
 Vistas, con las variaciones ya calculadas: `vw_pib_trimestre`, `vw_vab_industria_trimestre`,
 `vw_pib_anio`, `vw_vab_industria_anio` y `vw_imaec_mes`. Por cantón, con su peso en la
-provincia y el país: `vw_vab_canton_anio` y `vw_vab_canton_rama_anio`.
+provincia y el país: `vw_vab_canton_anio` y `vw_vab_canton_rama_anio`. Petróleo, con
+promedio diario: `vw_petroleo_mes`.
 
 ## Cruces con otros dominios
 

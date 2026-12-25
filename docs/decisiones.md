@@ -18,3 +18,6 @@ Aquí van solo las propias.
 | PR10 | **El cantón se resuelve por provincia y nombre, no por código** | De 2018 a 2022 el BCE numera mal cuatro cantones de Napo; por código, sus cifras irían a otro cantón |
 | PR11 | **Los cantones que cambiaron de provincia quedan en el cantón de hoy** | Es el mismo territorio; el código antiguo se conserva en `staging_produccion` |
 | PR12 | **El salto 2017–2018 se marca con `tramo` y no se corrige** | Empalmar la serie sería inventar cifras |
+| PR13 | **De petróleo se guardan volúmenes y precios, no valores en dólares** | El BCE los calcula como volumen × precio, y el valor exportado es del dominio `banco_central` |
+| PR14 | **Un precio 0 no se carga** | Significa que ese mes no hubo exportación, no que el precio fuera cero |
+| PR15 | **El cuadro de petróleo se lee por posición y nombre de cada fila** | Hay etiquetas repetidas (dos "EP Petroecuador", nueve "Precio"); un cambio del BCE detiene la carga |
