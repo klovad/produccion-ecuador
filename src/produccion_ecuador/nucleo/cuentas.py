@@ -9,7 +9,7 @@ from __future__ import annotations
 import html
 import logging
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from datetime import date
 from pathlib import Path
 from urllib.parse import urljoin
@@ -27,16 +27,12 @@ log = logging.getLogger(__name__)
 PORTAL = "https://contenido.bce.fin.ec/"
 
 
-def enlace_mas_reciente(pagina: str, patron: str) -> str | None:
-    """URL del enlace cuyo nombre de archivo cumple `patron`, con el mayor número en su
-    primer grupo (periodo o año)."""
-    enlaces = {html.unescape(h) for h in re.findall(r'href="([^"]+)"', pagina)}
-    hallados = [
-        (int(m[1]), h)
-        for h in enlaces
-        if (m := re.fullmatch(patron, h.rsplit("/", 1)[-1]))
-    ]
-    return urljoin(PORTAL, max(hallados)[1]) if hallados else None
+def enlaces_excel(pagina: str) -> dict[str, str]:
+    """Nombre de archivo → URL de los Excel que enlaza una página."""
+    hrefs = [html.unescape(h) for h in re.findall(r'href="([^"]+)"', pagina)]
+    return {
+        h.rsplit("/", 1)[-1]: urljoin(PORTAL, h) for h in hrefs if h.endswith(".xlsx")
+    }
 
 
 class FuenteArchivosBCE(Fuente):
@@ -50,31 +46,39 @@ class FuenteArchivosBCE(Fuente):
     def carpeta(self) -> Path:
         return RAW_DIR / self.nombre
 
+    def elegir(self, nombres: Iterable[str]) -> dict[str, str]:
+        """Tipo de reporte → nombre del archivo a cargar: el de mayor número (periodo o
+        año) en el primer grupo de su patrón."""
+        out = {}
+        for tipo, patron in self.patrones.items():
+            hallados = [
+                (int(m[1]), n) for n in nombres if (m := re.fullmatch(patron, n))
+            ]
+            if hallados:
+                out[tipo] = max(hallados)[1]
+        return out
+
     def descubrir(self, en_disco: bool = False) -> list[Archivo]:
         return self._en_disco() if en_disco else self._publicados()
 
     def _en_disco(self) -> list[Archivo]:
-        out = []
-        for tipo, patron in self.patrones.items():
-            rutas = [
-                r
-                for r in self.carpeta.glob("????-??-??/*.xlsx")
-                if re.fullmatch(patron, r.name)
-            ]
-            if rutas:
-                r = max(rutas, key=lambda x: (x.parent.name, x.name))
-                out.append(Archivo("", tipo, date.fromisoformat(r.parent.name), r))
-        return out
+        # Orden por fecha de publicación: de un mismo nombre queda la última copia.
+        rutas = {r.name: r for r in sorted(self.carpeta.glob("????-??-??/*.xlsx"))}
+        return [
+            Archivo("", tipo, date.fromisoformat(rutas[n].parent.name), rutas[n])
+            for tipo, n in self.elegir(rutas).items()
+        ]
 
     def _publicados(self) -> list[Archivo]:
-        pagina = descarga.leer_texto(urljoin(PORTAL, self.pagina))
+        enlaces = enlaces_excel(descarga.leer_texto(urljoin(PORTAL, self.pagina)))
+        elegidos = self.elegir(enlaces)
+        if faltan := set(self.patrones) - set(elegidos):
+            raise ValueError(f"{self.nombre}: la página no enlaza {sorted(faltan)}")
         out = []
-        for tipo, patron in self.patrones.items():
-            url = enlace_mas_reciente(pagina, patron)
-            if url is None:
-                raise ValueError(f"{self.nombre}: la página no enlaza {patron}")
+        for tipo, nombre in elegidos.items():
+            url = enlaces[nombre]
             fecha = descarga.last_modified(url)
-            destino = self.carpeta / fecha.isoformat() / url.rsplit("/", 1)[-1]
+            destino = self.carpeta / fecha.isoformat() / nombre
             out.append(Archivo(url, tipo, fecha, destino))
         return out
 

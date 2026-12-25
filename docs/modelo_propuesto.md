@@ -1,7 +1,7 @@
 # Modelo propuesto
 
-Modelo completo del dominio. El paso 1 está implementado (ver
-[`architecture.md`](architecture.md)); los pasos 2 a 4, pendientes. Esquemas: `produccion` (consumo), `meta_produccion` y
+Modelo completo del dominio. Los pasos 1 y 2 están implementados
+(ver [`architecture.md`](architecture.md)); los pasos 3 y 4, pendientes. Esquemas: `produccion` (consumo), `meta_produccion` y
 `staging_produccion` (internos). Fecha, cantón y CIIU se leen de `ref`.
 
 ## Dimensiones

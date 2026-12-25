@@ -35,8 +35,7 @@ hace falta navegador. Cada archivo trae la serie completa, así que basta el má
 - **El correlacionador no siempre es uno a uno**: 10 divisiones CIIU caen en más de una industria y
   10 industrias en más de una división. La industria `09` de la TOU no aparece en él. Faltan las
   divisiones B05, C33, S95 y T98.
-- **Códigos de cantón antiguos**: 0808, 0915, 0917, 0926 y 1706 no están en `ref.dim_canton`. Son
-  cantones que hoy tienen código 23xx y 24xx. El 0 en esos años significa "no aplica".
+- Las cuentas por cantón tienen su propio perfil: [`bce_cuentas_regionales.md`](bce_cuentas_regionales.md).
 - `bam_pib`, hoja de ingreso: junto a las notas al pie quedaron cifras sueltas de una versión
   anterior (2021 y 2022). No se leen.
 - En petróleo, el 0 puede ser "la empresa o el producto no existía".

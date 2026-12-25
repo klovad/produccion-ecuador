@@ -26,3 +26,7 @@ ON CONFLICT (fecha_id, concepto_id, medida) DO UPDATE
 SET valor_musd = EXCLUDED.valor_musd, estado_cifra = EXCLUDED.estado_cifra,
     fecha_publicacion = EXCLUDED.fecha_publicacion, source_file = EXCLUDED.source_file, fecha_carga = now()
 WHERE (f.valor_musd, f.estado_cifra) IS DISTINCT FROM (EXCLUDED.valor_musd, EXCLUDED.estado_cifra);
+
+-- Sin estadísticas, tras la primera carga las reglas de calidad tardan segundos en vez de
+-- centésimas.
+ANALYZE staging_produccion.cuenta_nacional, produccion.fact_vab_industria_anio, produccion.fact_pib_anio;

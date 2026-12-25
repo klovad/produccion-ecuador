@@ -14,9 +14,11 @@ que explica cómo se conecta con los demás temas.
 | PIB anual | Total, por gasto y por 33 industrias | 1965 |
 | PIB anual por producción y por ingreso | Producción, remuneraciones, excedente, ingreso mixto | 2018 |
 | Actividad mensual (IMAEc) | Índice total, 6 ramas, petrolero y no petrolero | 2018 |
+| Valor agregado por cantón | Total de cada cantón | 2007 |
+| Valor agregado por cantón y rama | 14 ramas de actividad | 2018 |
 
-Faltan el valor agregado por cantón, el petróleo y las relaciones entre industrias: están en
-la [hoja de ruta](docs/roadmap.md).
+Faltan el petróleo y las relaciones entre industrias: están en la
+[hoja de ruta](docs/roadmap.md).
 
 ## Cómo funciona
 
@@ -68,7 +70,11 @@ FROM produccion.vw_pib_trimestre WHERE codigo = 'PIB' ORDER BY fecha DESC LIMIT 
   método encadenado que usa el BCE.
 - **Bruto o ajustado.** El ajustado quita el efecto de la época del año. Las variaciones que
   difunde el BCE salen de esa serie, y las de las vistas también.
-- **Dos listas de industrias.** La trimestral (20) y la anual (33) no son comparables.
+- **Tres listas de industrias.** La trimestral (20), la anual (33) y la cantonal (14) no son
+  comparables entre sí.
+- **Cantones: no compares 2017 con 2018.** Ahí cambia la forma de cálculo del BCE y muchos
+  cantones saltan. La columna `tramo` de `vw_vab_canton_anio` separa los dos periodos.
+- **Cantones: solo hay valores nominales.** El BCE no publica la serie real.
 - **Las cifras cambian.** El BCE revisa toda la serie en cada boletín; aquí queda el último
   valor publicado.
 

@@ -18,10 +18,17 @@ fallan. `ERROR` revierte la carga de la fuente; `WARN` solo deja registro.
 | `IMA_F1` | Toda fila interna llega a su tabla de consumo | ERROR |
 | `IMA_V1` | El índice es positivo | ERROR |
 | `IMA_M1` | No faltan meses | WARN |
+| `TER_D1` | Toda rama cantonal está en el catálogo y conserva su nombre | ERROR |
+| `TER_F1` | Toda fila interna llega a su tabla de consumo | ERROR |
+| `TER_I1` | Los cantones suman su provincia (±0,01 millones) | ERROR |
+| `TER_I2` | Las 14 ramas suman el total del cantón (±0,001 millones) | ERROR |
+| `TER_C1` | El total del cantón es igual en el boletín y en el archivo por ramas | WARN |
+| `TER_C2` | Los cantones suman el VAB nacional | WARN |
+| `TER_M1` | No disminuye el número de cantones de un año a otro | WARN |
 | `IMA_C1` | El promedio trimestral del IMAEc es el índice del PIB real | WARN |
 
-`CN_C2`, `CN_C3` e `IMA_C1` comparan archivos que el BCE publica en fechas distintas. Entre
+`CN_C2`, `CN_C3`, `IMA_C1`, `TER_C1` y `TER_C2` comparan archivos que el BCE publica en fechas distintas. Entre
 una publicación y la otra pueden diferir sin que haya un error, por eso no bloquean.
 
 Hoy no falla ninguna. Además, el 2026-12-25 se comparó la base con los Excel: las cifras por
-industria son iguales, y las tasas de las vistas coinciden con las que publica el BCE.
+industria y por cantón son iguales, y las tasas de las vistas coinciden con las que publica el BCE.

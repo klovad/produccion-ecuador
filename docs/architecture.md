@@ -19,6 +19,7 @@ contenido.bce.fin.ec (Excel)
 | `src/produccion_ecuador/fuentes/<nombre>/` | Una carpeta por fuente: qué archivos busca, su lector y su `refresco.sql` |
 | `src/produccion_ecuador/nucleo/cuadro.py` | Lectura estricta de los cuadros del BCE |
 | `src/produccion_ecuador/nucleo/cuentas.py` | Búsqueda del archivo más reciente y carga, común a las fuentes |
+| `src/produccion_ecuador/nucleo/geografia.py` | Cantón del BCE → código INEC, por provincia y nombre |
 | `sql/NN_*.sql` | Migraciones; registro en `meta_produccion.schema_migrations` |
 
 Lo común a todos los repositorios viene de [`nucleo-ecuador`](https://github.com/klovad/nucleo-ecuador).
@@ -30,6 +31,7 @@ Lo común a todos los repositorios viene de [`nucleo-ecuador`](https://github.co
 | `cuentas_trimestrales` | `vab_…`, `tou_…`, `vab_p_np_…` | `fact_vab_industria_trimestre`, `fact_pib_trimestre` |
 | `cuentas_anuales` | `retropolacion_1965_…`, `bam_pib_2018_…` | `fact_vab_industria_anio`, `fact_pib_anio` |
 | `imaec` | `IMAEc_…` | `fact_imaec_mes` |
+| `vab_cantonal` | `Boletin_retropolacion_regionales_…`, `corrientes_<año>…` | `fact_vab_canton_anio`, `fact_vab_canton_rama_anio` |
 
 ## Modelo (esquema `produccion`)
 
@@ -37,6 +39,8 @@ Lo común a todos los repositorios viene de [`nucleo-ecuador`](https://github.co
 dim_industria ───< fact_vab_industria_trimestre / fact_vab_industria_anio
 dim_concepto ────< fact_pib_trimestre / fact_pib_anio
 dim_serie_imaec ─< fact_imaec_mes
+ref.dim_canton ──< fact_vab_canton_anio / fact_vab_canton_rama_anio >── dim_industria
+dim_industria ───< puente_industria_ciiu >── ref.dim_actividad   (14 ramas ↔ secciones CIIU)
 ref.dim_fecha en todos los hechos (fecha_id = último día del periodo)
 ```
 
@@ -47,13 +51,16 @@ ref.dim_fecha en todos los hechos (fecha_id = último día del periodo)
 | `fact_vab_industria_anio` | año × industria × medida | 3.960 |
 | `fact_pib_anio` | año × concepto × medida | 1.284 |
 | `fact_imaec_mes` | mes × serie × ajuste | 3.180 |
+| `fact_vab_canton_anio` | año × cantón | 3.975 |
+| `fact_vab_canton_rama_anio` | año × cantón × rama | 21.658 |
 
 - `medida`: `NOMINAL` o `REAL_2018` (encadenada).
 - `ajuste`: `BRUTO` o `AJUSTADO` (sin estacionalidad). El IMAEc agrega `CICLO`.
 - `estado_cifra` (solo anual): `PROVISIONAL` si el BCE marca el año con `(p)`.
 
 Vistas, con las variaciones ya calculadas: `vw_pib_trimestre`, `vw_vab_industria_trimestre`,
-`vw_pib_anio`, `vw_vab_industria_anio` y `vw_imaec_mes`.
+`vw_pib_anio`, `vw_vab_industria_anio` y `vw_imaec_mes`. Por cantón, con su peso en la
+provincia y el país: `vw_vab_canton_anio` y `vw_vab_canton_rama_anio`.
 
 ## Cruces con otros dominios
 

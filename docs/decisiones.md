@@ -15,3 +15,6 @@ Aquí van solo las propias.
 | PR7 | **El IMAEc tiene su propia dimensión** | Sus columnas mezclan ramas, impuestos y totales: no son solo industrias |
 | PR8 | **Las comparaciones entre publicaciones distintas avisan, no bloquean** | El BCE las actualiza en fechas diferentes |
 | PR9 | **Las dimensiones se crean junto con su fuente** | No dejar tablas vacías |
+| PR10 | **El cantón se resuelve por provincia y nombre, no por código** | De 2018 a 2022 el BCE numera mal cuatro cantones de Napo; por código, sus cifras irían a otro cantón |
+| PR11 | **Los cantones que cambiaron de provincia quedan en el cantón de hoy** | Es el mismo territorio; el código antiguo se conserva en `staging_produccion` |
+| PR12 | **El salto 2017–2018 se marca con `tramo` y no se corrige** | Empalmar la serie sería inventar cifras |

@@ -80,6 +80,14 @@ def numero(valor, donde: str, escala: Decimal = Decimal(1)) -> Decimal:
     return (Decimal(repr(valor)) * escala).quantize(PRECISION)
 
 
+def nombres_hojas(ruta: Path) -> list[str]:
+    libro = openpyxl.load_workbook(ruta, read_only=True)
+    try:
+        return libro.sheetnames
+    finally:
+        libro.close()
+
+
 def abrir_hojas(ruta: Path, hojas: Iterable[str]) -> dict[str, list[tuple]]:
     libro = openpyxl.load_workbook(ruta, data_only=True, read_only=True)
     try:
