@@ -1,0 +1,17 @@
+# Decisiones de diseño (produccion-ecuador)
+
+Las de todo el ecosistema están en
+[`decisiones_globales.md`](https://github.com/klovad/economia-ecuador-docs/blob/main/decisiones_globales.md).
+Aquí van solo las propias.
+
+| # | Decisión | Por qué |
+|---|---|---|
+| PR1 | **Una tabla para industrias y otra para el PIB y sus componentes** | Sumar industrias junto con totales duplicaría el PIB |
+| PR2 | **Todo en millones de USD** | El BCE publica lo trimestral en miles y lo anual en millones |
+| PR3 | **Cada lista de industrias conserva su `clasificacion`** | El BCE no publica un puente entre la de 20 y la de 33 |
+| PR4 | **Los 4 grupos del boletín son una columna de `dim_industria`** | En nominal son sumas de industrias; en real no se suman, así que no se ofrecen |
+| PR5 | **No se guardan variaciones, índices de precios ni contribuciones** | Las variaciones se calculan en las vistas y los precios son nominal / real. Las contribuciones no se ofrecen por ahora |
+| PR6 | **Se guarda solo el último valor publicado** | El BCE revisa toda la serie; el archivo original de cada descarga queda en `data/raw/` |
+| PR7 | **El IMAEc tiene su propia dimensión** | Sus columnas mezclan ramas, impuestos y totales: no son solo industrias |
+| PR8 | **Las comparaciones entre publicaciones distintas avisan, no bloquean** | El BCE las actualiza en fechas diferentes |
+| PR9 | **Las dimensiones se crean junto con su fuente** | No dejar tablas vacías |

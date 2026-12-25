@@ -1,0 +1,100 @@
+# Producción del Ecuador: datos abiertos
+
+Reúne en Postgres los datos públicos de lo que produce el país, según el Banco Central del
+Ecuador (BCE): el PIB, cuánto aporta cada industria y cómo se mueve la actividad mes a mes.
+
+Es parte del proyecto [Datos económicos del Ecuador](https://github.com/klovad/economia-ecuador-docs),
+que explica cómo se conecta con los demás temas.
+
+## Qué contiene
+
+| Tema | Qué hay | Desde |
+|---|---|---|
+| PIB trimestral | Total, por gasto, por 20 industrias, petrolero y no petrolero | 2000 |
+| PIB anual | Total, por gasto y por 33 industrias | 1965 |
+| PIB anual por producción y por ingreso | Producción, remuneraciones, excedente, ingreso mixto | 2018 |
+| Actividad mensual (IMAEc) | Índice total, 6 ramas, petrolero y no petrolero | 2018 |
+
+Faltan el valor agregado por cantón, el petróleo y las relaciones entre industrias: están en
+la [hoja de ruta](docs/roadmap.md).
+
+## Cómo funciona
+
+1. **Descarga** el Excel oficial más reciente y lo guarda sin cambios en `data/raw/`.
+2. **Lee** los cuadros de forma estricta: si cambia un encabezado o falta una cifra, se
+   detiene; no adivina.
+3. **Revisa** con reglas de calidad: que las industrias sumen el valor agregado y que el PIB
+   dé lo mismo por todos sus enfoques. Un error grave impide publicar.
+4. **Publica** las tablas y vistas para consultar.
+
+## Cómo usarlo
+
+**Antes de empezar** necesitas [uv](https://docs.astral.sh/uv/) y la base compartida ya
+creada, con las dimensiones comunes (`ref`). Los pasos y el orden están en la
+[guía general](https://github.com/klovad/economia-ecuador-docs#3-cómo-ponerlo-en-marcha).
+
+```powershell
+# 1. Instalar
+uv sync
+
+# 2. Configurar: copia el ejemplo y pon en .env la contraseña de tu base
+copy .env.example .env
+
+# 3. Crear las tablas
+uv run produccion-ecuador migrate
+
+# 4. Ver las fuentes disponibles
+uv run produccion-ecuador fuentes
+
+# 5. Descargar y cargar todo, o solo una fuente
+uv run produccion-ecuador actualizar
+uv run produccion-ecuador actualizar --fuentes imaec
+```
+
+`actualizar` se puede repetir: solo carga lo nuevo.
+
+**Primera consulta:** el PIB de los últimos trimestres y su crecimiento.
+
+```sql
+SELECT fecha, nominal_musd, var_interanual_pct, var_trimestral_pct
+FROM produccion.vw_pib_trimestre WHERE codigo = 'PIB' ORDER BY fecha DESC LIMIT 8;
+```
+
+## Antes de sumar o comparar
+
+- **Nominal o real.** El nominal está en dólares de cada año. El real quita el efecto de los
+  precios (base 2018) y sirve para medir crecimiento.
+- **Las series reales no se suman.** Las industrias reales no dan el PIB real: es propio del
+  método encadenado que usa el BCE.
+- **Bruto o ajustado.** El ajustado quita el efecto de la época del año. Las variaciones que
+  difunde el BCE salen de esa serie, y las de las vistas también.
+- **Dos listas de industrias.** La trimestral (20) y la anual (33) no son comparables.
+- **Las cifras cambian.** El BCE revisa toda la serie en cada boletín; aquí queda el último
+  valor publicado.
+
+## Esquemas en la base
+
+| Esquema | Para qué sirve |
+|---|---|
+| `produccion` | **Datos para consultar** |
+| `ref` | Dimensiones compartidas: fechas, territorio, actividades, países |
+| `staging_produccion` | Interno: datos limpios antes de publicar |
+| `meta_produccion` | Interno: registro de cargas y resultados de calidad |
+
+## Documentación
+
+| Si quieres… | Lee |
+|---|---|
+| entender las tablas y cómo se relacionan | [`docs/architecture.md`](docs/architecture.md) |
+| conocer cada archivo y sus particularidades | [`docs/fuentes/`](docs/fuentes/) |
+| ver las reglas de calidad | [`docs/calidad_datos.md`](docs/calidad_datos.md) |
+| saber por qué se hizo así | [`docs/decisiones.md`](docs/decisiones.md) |
+| ver lo hecho y lo que falta | [`docs/roadmap.md`](docs/roadmap.md) |
+
+## Probar cambios
+
+```powershell
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest    # no necesita base ni internet
+```
