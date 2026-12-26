@@ -20,6 +20,7 @@ que explica cómo se conecta con los demás temas.
 | Petróleo mensual | Producción, refinación, transporte, exportación y consumo, en barriles | 2007 |
 | Precios del petróleo | Crudos Oriente y Napo, derivados, WTI y Brent | 2007 |
 | Oferta y utilización | Qué produce y qué compra cada industria: 230 productos, 76 industrias | 2018 |
+| Productos ↔ CPC y CIIU | A qué producto e industria del BCE corresponde cada código CPC 2.0 | – |
 
 Lo que falta está en la [hoja de ruta](docs/roadmap.md).
 

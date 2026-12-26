@@ -13,6 +13,7 @@ Modelo completo del dominio, ya implementado (ver [`architecture.md`](architectu
 | `dim_flujo` | Columnas de la oferta y utilización: industria que produce o compra, importación, consumo, etc. |
 | `dim_serie_petroleo` | Serie, bloque (producción, refinación…), producto o empresa y unidad |
 | `puente_industria_ciiu` | Correlacionador oficial; marca los casos que no son uno a uno |
+| `puente_producto_cpc` | Correlacionador oficial de productos: CPC 2.0, producto, industria y clase CIIU |
 
 ## Hechos
 

@@ -42,6 +42,21 @@ las divisiones de la CIIU, por producción principal: 113 pares, en `puente_indu
   cifras de empresas entre ellas.
 - La industria `09` (apoyo a la agricultura) no aparece, ni las divisiones B05, C33, S95 y T98.
 
+## Productos ↔ CPC 2.0
+
+`correlacionador_productos.xlsx`, en la misma página de documentos metodológicos. Relaciona cada
+código CPC 2.0 de 9 dígitos con el producto y la industria del BCE y con la clase CIIU. Se carga en
+`puente_producto_cpc`: 19.227 filas y 19.079 códigos.
+
+- **Casi todos los códigos tienen un solo producto.** Las tres excepciones son de servicios
+  inmobiliarios (`721110001` a `721110003`), en los productos 194 y 195.
+- **148 códigos tienen más de una fila**, casi siempre por producirse en más de una industria. Al
+  cruzar por código CPC, quedarse primero con los pares distintos de código y producto.
+- **Con menos dígitos hay más ambigüedad:** 23 de 2.217 códigos a 5 dígitos y 43 de 1.071 a 4.
+- **22 códigos no traen CIIU**: son desechos y desperdicios.
+- **Cinco productos no tienen CPC**: 149, 186 (SIFMI), 216, 217 y 218.
+- Tres filas vienen repetidas en el Excel y se cargan una vez.
+
 ## Relación entre industrias
 
 El BCE publica qué productos compra cada industria, no a qué industria se los compra.

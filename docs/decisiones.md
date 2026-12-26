@@ -24,3 +24,4 @@ Aquí van solo las propias.
 | PR16 | **En oferta y utilización no se guardan ceros ni subtotales** | La matriz está casi vacía; los subtotales se usan para comprobar la lectura |
 | PR17 | **No se cargan las hojas a precios del año anterior** | Sirven para construir series encadenadas, que el BCE ya publica |
 | PR18 | **La relación entre industrias es una vista marcada como estimación** | El BCE no publica a qué industria le compra cada una; se reparte según la producción de cada producto |
+| PR19 | **El puente CPC guarda el código de 9 dígitos y la clase CIIU de 4** | La ENESEM trae 9 dígitos en bienes y solo 4 en servicios, donde hace falta la clase CIIU para identificar el producto |

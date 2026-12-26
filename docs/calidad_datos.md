@@ -35,6 +35,8 @@ fallan. `ERROR` revierte la carga de la fuente; `WARN` solo deja registro.
 | `OU_F1` | La tabla de consumo tiene las mismas cifras que la interna | ERROR |
 | `OU_I1` | La oferta de cada producto es igual a su utilización (±0,001 millones) | ERROR |
 | `OU_C1` | Producción menos consumo intermedio es el VAB anual | WARN |
+| `CPC_D1` | Todo producto, industria y clase CIIU del correlacionador está en el catálogo, con su nombre | ERROR |
+| `CPC_F1` | El puente tiene las mismas filas que la tabla interna | ERROR |
 | `IMA_C1` | El promedio trimestral del IMAEc es el índice del PIB real | WARN |
 
 `CN_C2`, `CN_C3`, `IMA_C1`, `TER_C1`, `TER_C2` y `OU_C1` comparan archivos que el BCE publica en fechas distintas. Entre

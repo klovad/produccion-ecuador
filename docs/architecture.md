@@ -34,6 +34,7 @@ Lo común a todos los repositorios viene de [`nucleo-ecuador`](https://github.co
 | `vab_cantonal` | `Boletin_retropolacion_regionales_…`, `corrientes_<año>…` | `fact_vab_canton_anio`, `fact_vab_canton_rama_anio` |
 | `petroleo` | `SerieCifrasPetroleras.xlsx` | `fact_petroleo_mes` |
 | `oferta_utilizacion` | `mcn_tou_2018_…` | `fact_oferta_utilizacion_anio` |
+| `producto_cpc` | `correlacionador_productos.xlsx` | `puente_producto_cpc` |
 
 ## Modelo (esquema `produccion`)
 
@@ -44,6 +45,7 @@ dim_serie_imaec ─< fact_imaec_mes
 dim_serie_petroleo ─< fact_petroleo_mes
 ref.dim_canton ──< fact_vab_canton_anio / fact_vab_canton_rama_anio >── dim_industria
 dim_producto, dim_flujo ─< fact_oferta_utilizacion_anio     (dim_flujo → dim_industria)
+dim_producto, dim_industria ─< puente_producto_cpc >── ref.dim_actividad   (CPC 2.0 a 9 dígitos)
 dim_industria ───< puente_industria_ciiu >── ref.dim_actividad   (14 ramas ↔ sección; 76 industrias ↔ división)
 ref.dim_fecha en todos los hechos (fecha_id = último día del periodo)
 ```
@@ -59,6 +61,7 @@ ref.dim_fecha en todos los hechos (fecha_id = último día del periodo)
 | `fact_vab_canton_rama_anio` | año × cantón × rama | 21.658 |
 | `fact_petroleo_mes` | mes × serie | 21.551 |
 | `fact_oferta_utilizacion_anio` | año × producto × origen × flujo | 56.852 |
+| `puente_producto_cpc` | código CPC × producto × industria | 19.227 |
 
 - `medida`: `NOMINAL` o `REAL_2018` (encadenada).
 - `ajuste`: `BRUTO` o `AJUSTADO` (sin estacionalidad). El IMAEc agrega `CICLO`.
