@@ -19,8 +19,9 @@ que explica cómo se conecta con los demás temas.
 | Valor agregado por cantón y rama | 14 ramas de actividad | 2018 |
 | Petróleo mensual | Producción, refinación, transporte, exportación y consumo, en barriles | 2007 |
 | Precios del petróleo | Crudos Oriente y Napo, derivados, WTI y Brent | 2007 |
+| Oferta y utilización | Qué produce y qué compra cada industria: 230 productos, 76 industrias | 2018 |
 
-Faltan las relaciones entre industrias: están en la [hoja de ruta](docs/roadmap.md).
+Lo que falta está en la [hoja de ruta](docs/roadmap.md).
 
 ## Cómo funciona
 
@@ -81,8 +82,11 @@ FROM produccion.vw_petroleo_mes GROUP BY fecha ORDER BY fecha DESC LIMIT 12;
   método encadenado que usa el BCE.
 - **Bruto o ajustado.** El ajustado quita el efecto de la época del año. Las variaciones que
   difunde el BCE salen de esa serie, y las de las vistas también.
-- **Tres listas de industrias.** La trimestral (20), la anual (33) y la cantonal (14) no son
-  comparables entre sí.
+- **Cuatro listas de industrias.** La trimestral (20), la anual (33), la cantonal (14) y la de
+  oferta y utilización (76) no son comparables entre sí.
+- **Oferta y utilización: elige una de las dos.** Suman lo mismo; juntas cuentan doble.
+- **Quién le compra a quién es una estimación.** `vw_relacion_industrias_anio` no es una cifra
+  del BCE; el método está en [su perfil](docs/fuentes/bce_oferta_utilizacion.md).
 - **Cantones: no compares 2017 con 2018.** Ahí cambia la forma de cálculo del BCE y muchos
   cantones saltan. La columna `tramo` de `vw_vab_canton_anio` separa los dos periodos.
 - **Cantones: solo hay valores nominales.** El BCE no publica la serie real.

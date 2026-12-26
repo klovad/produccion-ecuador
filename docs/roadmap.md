@@ -5,13 +5,14 @@
 - PIB trimestral y anual, e IMAEc.
 - Valor agregado por cantón: total desde 2007 y 14 ramas desde 2018.
 - Petróleo mensual: volúmenes y precios desde 2007.
+- Oferta y utilización: 230 productos × 76 industrias desde 2018, su correspondencia con la CIIU y
+  la relación estimada entre industrias.
 
-## Pendiente, en orden
+## Pendiente
 
-1. **Oferta y utilización:** 239 productos × 76 industrias, desde 2018, y el correlacionador
-   con la CIIU. Con ella se calculan las relaciones entre industrias.
-2. **Corrida programada.**
-3. **Alias de cantón:** pasar a `ref.alias_geografia` los tres que hoy están en
-   `nucleo/geografia.py` (Baños, Yanzatza y Santa Elena en Guayas).
+- **Corrida programada.**
 
-El modelo de lo pendiente está en [`modelo_propuesto.md`](modelo_propuesto.md).
+## Ideas, sin aprobar
+
+- Multiplicadores (Leontief): cuánto se mueve toda la economía si crece una industria.
+- Productos ↔ partidas arancelarias, con los correlacionadores de productos del BCE.

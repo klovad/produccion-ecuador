@@ -31,10 +31,14 @@ fallan. `ERROR` revierte la carga de la fuente; `WARN` solo deja registro.
 | `PET_C1` | El precio total de exportación es el promedio ponderado de los exportadores | WARN |
 | `PET_V1` | No hay negativos, salvo los dos casos conocidos | WARN |
 | `PET_M1` | No faltan meses en los volúmenes | WARN |
+| `OU_D1` | Todo producto, flujo e industria está en el catálogo y conserva su nombre | ERROR |
+| `OU_F1` | La tabla de consumo tiene las mismas cifras que la interna | ERROR |
+| `OU_I1` | La oferta de cada producto es igual a su utilización (±0,001 millones) | ERROR |
+| `OU_C1` | Producción menos consumo intermedio es el VAB anual | WARN |
 | `IMA_C1` | El promedio trimestral del IMAEc es el índice del PIB real | WARN |
 
-`CN_C2`, `CN_C3`, `IMA_C1`, `TER_C1` y `TER_C2` comparan archivos que el BCE publica en fechas distintas. Entre
+`CN_C2`, `CN_C3`, `IMA_C1`, `TER_C1`, `TER_C2` y `OU_C1` comparan archivos que el BCE publica en fechas distintas. Entre
 una publicación y la otra pueden diferir sin que haya un error, por eso no bloquean.
 
 Hoy no falla ninguna. Además, el 2026-12-25 se comparó la base con los Excel: las cifras por
-industria, por cantón y de petróleo son iguales, y las tasas de las vistas coinciden con las que publica el BCE.
+industria, por cantón, de petróleo y de oferta y utilización son iguales, y las tasas de las vistas coinciden con las que publica el BCE.

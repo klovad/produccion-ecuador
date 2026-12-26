@@ -91,7 +91,7 @@ def test_elige_el_definitivo_y_si_no_el_provisional():
 
 
 def test_canton_se_resuelve_por_nombre_y_no_por_codigo():
-    alias = {("15", "ARCHIDONA"): "1503"} | geografia.ALIAS_BCE
+    alias = {("15", "ARCHIDONA"): "1503", ("18", "BANOS"): "1802"}
     assert geografia.resolver(alias, "1502", "Archidona") == "1503"
     assert geografia.resolver(alias, "1802", "Baños") == "1802"
     with pytest.raises(geografia.CantonSinResolver):

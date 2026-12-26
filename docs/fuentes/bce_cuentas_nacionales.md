@@ -11,7 +11,7 @@ hace falta navegador. Cada archivo trae la serie completa, así que basta el má
 | `IMAEc_202610.xlsx` | Índice mensual de actividad: 6 ramas, impuestos netos y total | 2018-01–2026-10 | índice 2018 = 100 |
 | `retropolacion_1965_2024p.xlsx` | PIB anual por gasto y por 33 industrias, nominal y real | 1965–2024 (p) | millones de USD |
 | `bam_pib_2018_2024p.xlsx` | PIB por gasto (separa las ISFLSH) y por ingreso | 2018–2024 (p) | millones de USD |
-| `mcn_tou_2018_2024p.xlsx` | Oferta y utilización: 239 productos × 76 industrias, nacional e importado | 2018–2024 (p) | miles de USD |
+| `mcn_tou_2018_2024p.xlsx` | Oferta y utilización: 230 productos × 76 industrias, nacional e importado | 2018–2024 (p) | miles de USD |
 | `Boletin_retropolacion_regionales_…` | VAB total por provincia y cantón | 2007–2024 (p) | millones de USD |
 | `cantonales/corrientes_<año>.xlsx` | VAB por cantón y 14 ramas; producción y consumo intermedio | un año por archivo, 2018–2024 (p) | miles de USD |
 | `correlacionador_industrias.xlsx` | División CIIU ↔ industria de cuentas nacionales (CIE) | — | — |
@@ -31,9 +31,8 @@ hace falta navegador. Cada archivo trae la serie completa, así que basta el má
 - **"Petrolero" no es una industria**: no equivale a "Petróleo y minas" (2 551 frente a 3 045
   millones en 2026.III). Se guarda con su propio nombre.
 - **Hay varias listas de industrias** (76, 33, 20, 14 y 6) y el BCE no publica un puente entre todas.
-- **El correlacionador no siempre es uno a uno**: 10 divisiones CIIU caen en más de una industria y
-  10 industrias en más de una división. La industria `09` de la TOU no aparece en él. Faltan las
-  divisiones B05, C33, S95 y T98.
+- La oferta y utilización y el correlacionador CIIU tienen su propio perfil:
+  [`bce_oferta_utilizacion.md`](bce_oferta_utilizacion.md).
 - Las cuentas por cantón tienen su propio perfil: [`bce_cuentas_regionales.md`](bce_cuentas_regionales.md).
 - `bam_pib`, hoja de ingreso: junto a las notas al pie quedaron cifras sueltas de una versión
   anterior (2021 y 2022). No se leen.

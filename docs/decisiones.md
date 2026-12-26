@@ -21,3 +21,6 @@ Aquí van solo las propias.
 | PR13 | **De petróleo se guardan volúmenes y precios, no valores en dólares** | El BCE los calcula como volumen × precio, y el valor exportado es del dominio `banco_central` |
 | PR14 | **Un precio 0 no se carga** | Significa que ese mes no hubo exportación, no que el precio fuera cero |
 | PR15 | **El cuadro de petróleo se lee por posición y nombre de cada fila** | Hay etiquetas repetidas (dos "EP Petroecuador", nueve "Precio"); un cambio del BCE detiene la carga |
+| PR16 | **En oferta y utilización no se guardan ceros ni subtotales** | La matriz está casi vacía; los subtotales se usan para comprobar la lectura |
+| PR17 | **No se cargan las hojas a precios del año anterior** | Sirven para construir series encadenadas, que el BCE ya publica |
+| PR18 | **La relación entre industrias es una vista marcada como estimación** | El BCE no publica a qué industria le compra cada una; se reparte según la producción de cada producto |

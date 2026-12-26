@@ -1,16 +1,16 @@
 # Modelo propuesto
 
-Modelo completo del dominio. Los pasos 1 a 3 están implementados
-(ver [`architecture.md`](architecture.md)); falta el 4. Esquemas: `produccion` (consumo), `meta_produccion` y
+Modelo completo del dominio, ya implementado (ver [`architecture.md`](architecture.md)). Esquemas: `produccion` (consumo), `meta_produccion` y
 `staging_produccion` (internos). Fecha, cantón y CIIU se leen de `ref`.
 
 ## Dimensiones
 
 | Tabla | Qué es |
 |---|---|
-| `dim_industria` | Industrias de las cinco listas del BCE, con la columna `clasificacion` |
-| `dim_producto` | Los 239 productos de la tabla de oferta y utilización |
+| `dim_industria` | Industrias de cuatro listas del BCE (20, 33, 14 y 76), con la columna `clasificacion` |
+| `dim_producto` | Los 230 productos de la tabla de oferta y utilización |
 | `dim_concepto` | PIB, VAB total, consumo, inversión, exportaciones, remuneraciones, etc. |
+| `dim_flujo` | Columnas de la oferta y utilización: industria que produce o compra, importación, consumo, etc. |
 | `dim_serie_petroleo` | Serie, bloque (producción, refinación…), producto o empresa y unidad |
 | `puente_industria_ciiu` | Correlacionador oficial; marca los casos que no son uno a uno |
 
