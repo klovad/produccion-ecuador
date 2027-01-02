@@ -38,9 +38,14 @@ fallan. `ERROR` revierte la carga de la fuente; `WARN` solo deja registro.
 | `CPC_D1` | Todo producto, industria y clase CIIU del correlacionador está en el catálogo, con su nombre | ERROR |
 | `CPC_F1` | El puente tiene las mismas filas que la tabla interna | ERROR |
 | `IMA_C1` | El promedio trimestral del IMAEc es el índice del PIB real | WARN |
+| `REF_P1` | El puente entre industrias y CIIU tiene sus 134 pares | ERROR |
 
 `CN_C2`, `CN_C3`, `IMA_C1`, `TER_C1`, `TER_C2` y `OU_C1` comparan archivos que el BCE publica en fechas distintas. Entre
 una publicación y la otra pueden diferir sin que haya un error, por eso no bloquean.
+
+Si falla `REF_P1`, las dimensiones comunes no estaban cargadas al instalar. En una base nueva
+se corrige así: cargar `ref`, borrar los esquemas `produccion`, `staging_produccion` y
+`meta_produccion`, y correr otra vez `migrate`.
 
 Hoy no falla ninguna. Además, el 2026-12-25 se comparó la base con los Excel: las cifras por
 industria, por cantón, de petróleo y de oferta y utilización son iguales, y las tasas de las vistas coinciden con las que publica el BCE.
